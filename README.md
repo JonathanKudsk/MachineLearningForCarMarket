@@ -1,143 +1,143 @@
 # Mini Project 2: Machine Learning for Car Market Analysis
 
-This repository contains the solution for the car market analysis and prediction mini project, including data wrangling, regression, clustering, classification, and model deployment.
+Dette repository indeholder løsningen til mini-projektet om bilmarkedsanalyse og -prædiktion, herunder data-rensning, regression, clustering, klassifikation og model-deployment.
 
-## Setup
+## Opsætning
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## How to Run
+## Sådan køres projektet
 
 Åbn `car_ml_project.ipynb` i Jupyter og kør **alle celler (Run All)**. Det er alt.  
 Modellerne trænes automatisk under kørsel – ingen ekstra skridt nødvendige. Notebooken indeholder hele analysen, modellering, lagring og demonstration.
 
 ---
 
-## Answers to Project Questions
+## Svar på projektspørgsmålene
 
-### 1) Which are the most decisive factors, forming the price of a car?
+### 1) Hvilke faktorer er mest afgørende for bilens pris?
 
-Based on correlation analysis and feature importance from the Random Forest regression model:
-- **Alder (age)** – Strong negative correlation: newer cars cost more
-- **Milage** – Negative correlation: lower mileage typically means higher price
-- **ccm2 (engine displacement)** – Positive correlation for premium/larger engines
-- **mpg (fuel economy)** – Often negatively correlated with price (efficient small cars vs. powerful expensive ones)
-- **Make and region** – Brand and geographic location influence price significantly
+Baseret på korrelationsanalyse og feature importance fra Random Forest-regressionsmodellen:
+- **Alder** – stærk negativ korrelation: nyere biler koster mere
+- **Kilometerstand** – negativ korrelation: lavere km betyder typisk højere pris
+- **ccm2 (motorens slagvolume)** – positiv korrelation for premium/større motorer
+- **mpg (brændstoføkonomi)** – ofte negativt korreleret med pris (effektive småbiler vs. kraftfulde dyre biler)
+- **Mærke og region** – brand og geografisk placering påvirker prisen markant
 
-The Random Forest feature importance shows that **age (alder)** and **milage** are usually the strongest predictors, followed by technical specs like ccm2 and mpg.
-
----
-
-### 2) Which make and model of a car is most popular, according to this data source? Which are its technical characteristics?
-
-From the frequency analysis:
-- **Ford Fiesta** is the most popular (511 listings), followed by **Toyota Aygo** (447), Ford Focus (431), Toyota Yaris (257), and Toyota Avensis (135).
-
-Typical characteristics of Ford Fiesta / Toyota Aygo:
-- Engine: ~1.0 L (1000 ccm), 5 doors
-- Fuel economy: ~25–29 mpg
-- Common price range: 60,000–150,000 DKK
-- Often 3–7 years old at listing
+Random Forests feature importance viser, at **alder** og **kilometerstand** typisk er de stærkeste prædiktorer, efterfulgt af tekniske specifikationer som ccm2 og mpg.
 
 ---
 
-### 3) Is there any obvious tendency in the preference of car models during the past 5–10 years?
+### 2) Hvilket mærke og model er mest populær i datakilden? Hvad er dens tekniske egenskaber?
 
-- Smaller, fuel-efficient models (e.g. Aygo, Fiesta, Yaris) dominate the listings.
-- Preferences have shifted toward **smaller engines** (1.0–1.5 L) and **better fuel economy**.
-- **SUV-style models** (e.g. Kuga, RAV4, XC40) have increased in popularity in recent model years.
-- The data suggests a trend toward **smaller, more efficient cars** with some growth in compact SUVs.
+Ud fra frekvensanalysen:
+- **Ford Fiesta** er mest populær (511 annoncer), efterfulgt af **Toyota Aygo** (447), Ford Focus (431), Toyota Yaris (257) og Toyota Avensis (135).
 
----
-
-### 4) Do people in Denmark prefer big or small cars? How reliable is your answer?
-
-Using engine displacement (ccm2) as a proxy for car size:
-- A split around the median (e.g. 1500–1600 ccm) shows that **smaller cars** (below median) are more numerous in the dataset.
-- The preference leans toward **small cars** (e.g. Aygo, Fiesta, Yaris) with 1.0–1.5 L engines.
-
-**Reliability:**
-- The conclusion is based on **listed ads**, not direct purchases.
-- The dataset may be biased toward certain brands (Ford, Toyota, Volvo) and ad platforms.
-- Regional and demographic effects are not fully controlled for.
-- **Confidence: moderate** – direction is plausible, but external data would improve reliability.
+Typiske egenskaber for Ford Fiesta / Toyota Aygo:
+- Motor: ca. 1,0 L (1000 ccm), 5 døre
+- Brændstoføkonomi: ca. 25–29 mpg
+- Typisk prisinterval: 60.000–150.000 kr.
+- Ofte 3–7 år gammel ved salg
 
 ---
 
-### 5) Are there any locations in Denmark where expensive cars are preferred?
+### 3) Er der en tydelig tendens i præferencer for bilmodeller i de sidste 5–10 år?
 
-From average price by region (`groupby region, mean(price)`):
-- **København (Copenhagen)** and **Nordsjælland** typically show higher average prices.
-- **Region Hovedstaden** tends to have more expensive listings.
-- Less urban regions (e.g. Nordjylland, Syd- og Sønderjylland) often have lower average prices.
-
-These patterns may reflect income, urban vs. rural use, and different car preferences, but the data does not prove causation.
+- Mindre, brændstoføkonomiske modeller (fx Aygo, Fiesta, Yaris) dominerer annoncerne
+- Præferencer har skiftet mod **mindre motorer** (1,0–1,5 L) og **bedre brændstoføkonomi**
+- **SUV-lignende modeller** (fx Kuga, RAV4, XC40) er blevet mere populære i nyere år
+- Data tyder på en tendens mod **mindre, mere effektive biler** samt vækst i kompakte SUV'er
 
 ---
 
-### 6) Which machine learning methods did we choose and why?
+### 4) Foretrækker danskerne store eller små biler? Hvor pålidelig er svaret?
 
-| Task | Method | Rationale |
-|------|--------|-----------|
-| **Regression (price, mpg)** | Random Forest Regressor | Handles mixed features, non-linearity, and gives feature importance; robust to outliers. |
-| **Clustering** | K-Means | Simple, scalable, good for segmenting vehicles by similar attributes. |
-| **Classification** | Random Forest Classifier | Good performance on tabular data, handles categorical encodings, and provides interpretability. |
-| **Evaluation** | Silhouette Score (clustering) | Standard metric for cluster quality without labels. |
-| **Preprocessing** | StandardScaler, LabelEncoder | Numeric scaling and categorical encoding for consistent model input. |
+Med motorens slagvolume (ccm2) som mål for bilstørrelse:
+- En opdeling omkring medianen (ca. 1500–1600 ccm) viser, at **små biler** (under median) er talmæssigt flest i datasættet
+- Præferencen peger mod **små biler** (fx Aygo, Fiesta, Yaris) med 1,0–1,5 L motorer
+
+**Pålidelighed:**
+- Konklusionen bygger på **annoncer**, ikke faktiske køb
+- Datasættet kan være skævt mod visse mærker (Ford, Toyota, Volvo) og annonceplatforme
+- Regionale og demografiske effekter er ikke fuldt kontrolleret
+- **Pålidelighed: moderat** – retningen er plausibel, men ekstern data vil styrke konklusionen
 
 ---
 
-### 7) How accurate are the solutions? Meaning and difference between quality measures
+### 5) Er der regioner i Danmark, hvor dyre biler foretrækkes?
 
-**Regression – Price & Economy (mpg):**
-- **RMSE (Root Mean Squared Error)**: Average prediction error in the same units (DKK or mpg). Penalizes large errors more. Our price model: RMSE ≈ 32,200 DKK.
-- **MAE (Mean Absolute Error)**: Average absolute error; less sensitive to outliers.
-- **R² (R-squared)**: Share of variance explained (0–1). Higher R² means better fit. Our price model: R² ≈ 0.91; mpg model: R² ≈ 0.5–0.8 (see notebook).
+Ud fra gennemsnitspris pr. region:
+- **København** og **Nordsjælland** har typisk højere gennemsnitspriser
+- **Region Hovedstaden** har tendens til dyrere annoncer
+- Mindre bymæssige regioner (fx Nordjylland, Syd- og Sønderjylland) har ofte lavere gennemsnitspriser
 
-**Classification – Price segment:**
-- **Accuracy**: Fraction of correctly classified samples. Our model: ≈ 84% accuracy on the 4 price segments (Budget, Economy, Mid-range, Premium). Good when classes are balanced.
-- **Precision, Recall, F1**: Per-class metrics; useful when classes are imbalanced.
-- **Confusion matrix**: Shows which segments are confused with each other.
+Disse mønstre kan afspejle indkomst, by vs. land samt forskellige bilpræferencer, men data beviser ikke årsagssammenhænge.
+
+---
+
+### 6) Hvilke maskinlæringsmetoder valgte vi, og hvorfor?
+
+| Opgave | Metode | Begrundelse |
+|--------|--------|-------------|
+| **Regression (pris, mpg)** | Random Forest Regressor | Håndterer blandede features, ikke-linearitet og giver feature importance; robust over for outliers |
+| **Clustering** | K-Means | Enkel, skalerbar, velegnet til at segmentere biler efter lignende attributter |
+| **Klassifikation** | Random Forest Classifier | God præstation på tabeldata, håndterer kategorisk encoding og giver fortolkbarhed |
+| **Evalueringsmetrik** | Silhouette Score (clustering) | Standardmetrik for clusterkvalitet uden labels |
+| **Forberedelse** | StandardScaler, LabelEncoder | Numerisk skalerning og kategorisk encoding til ensartet modelinput |
+
+---
+
+### 7) Hvor nøjagtige er løsningerne? Betydning af kvalitetsmålerne
+
+**Regression – pris og økonomi (mpg):**
+- **RMSE (Root Mean Squared Error)**: Gennemsnitlig prædiktionsfejl i samme enheder (kr. eller mpg). Straffer store fejl mere. Prismodellen: RMSE ≈ 32.200 kr.
+- **MAE (Mean Absolute Error)**: Gennemsnitlig absolut fejl; mindre følsom over for outliers
+- **R² (R-squared)**: Andel af variansen forklaret (0–1). Højere R² = bedre fit. Prismodellen: R² ≈ 0,91 (se notebook for mpg)
+
+**Klassifikation – prissegment:**
+- **Accuracy**: Andel korrekt klassificerede biler. Vores model: ca. 84 % accuracy på de 4 prissegmenter (Budget, Economy, Mid-range, Premium)
+- **Precision, Recall, F1**: Per-klasse metrikker; nyttige ved ubalancerede klasser
+- **Confusion matrix**: Viser hvilke segmenter der forveksles med hinanden
 
 **Clustering:**
-- **Silhouette score**: Measure of cohesion vs. separation. Range -1 to 1; higher is better. Used to choose number of clusters.
+- **Silhouette score**: Mål for sammenhæng vs. separation. Interval -1 til 1; højere er bedre. Bruges til at vælge antal clusters
 
 ---
 
-### 8) What could be done for further improvement of model accuracy?
+### 8) Hvad kunne forbedre modellernes nøjagtighed?
 
-1. **More features**: Engine power, fuel type, transmission, equipment level.
-2. **Feature engineering**: Interactions (e.g. age×milage), log(price), price per km.
-3. **More data**: Additional sources and time periods.
-4. **Outlier handling**: Winsorization, robust scaling, or dedicated outlier models.
-5. **Hyperparameter tuning**: Grid search or Bayesian optimization for RF and K-Means.
-6. **Other algorithms**: Gradient boosting (XGBoost, LightGBM), neural networks for large datasets.
-7. **Cross-validation**: Stratified K-fold for stable performance estimates.
-8. **Imputation**: Smarter handling of missing mpg (e.g. model-based imputation).
-
----
-
-### 9) What were the challenges in the project development?
-
-- **Missing values**: Many mpg values missing; handled with median imputation.
-- **Mixed data**: Combining numeric and categorical features required encoding and scaling.
-- **Outliers**: Extreme prices and mileage; addressed with basic filtering.
-- **Regional heterogeneity**: Different regions have different car mixes; model may be less accurate in underrepresented areas.
-- **Class balance**: Price segments may be imbalanced; stratification and per-class metrics help.
-- **Reproducibility**: Fixed random seeds and clear pipeline for reproducibility.
+1. **Flere features**: Motorstyrke, brændstoftype, gearkasse, udstyr
+2. **Feature engineering**: Interaktioner (fx alder×km), log(pris), pris pr. km
+3. **Mere data**: Flere kilder og tidsperioder
+4. **Outlier-håndtering**: Winsorisering, robust skalerning eller dedikerede outlier-modeller
+5. **Hyperparameter-tuning**: Grid search eller bayesiansk optimering
+6. **Andre algoritmer**: Gradient boosting (XGBoost, LightGBM), neurale netværk ved store datasæt
+7. **Krydsvalidering**: Stratificeret K-fold til mere stabile præstationsestimer
+8. **Imputation**: Smartere håndtering af manglende mpg-værdier
 
 ---
 
-## Project Structure
+### 9) Hvad var udfordringerne i projektet?
+
+- **Manglende værdier**: Mange mpg-værdier manglede; håndteret med median-imputation
+- **Blandede data**: Kombination af numeriske og kategoriske features krævede encoding og skalerning
+- **Outliers**: Ekstreme priser og kilometerstand; håndteret med simpel filtrering
+- **Regional heterogenitet**: Forskellige regioner har forskellige bilmix; modellen kan være mindre præcis i underrepræsenterede områder
+- **Klasebalance**: Prissegmenterne kan være ubalancerede; stratificering og per-klasse metrikker hjælper
+- **Reproducerbarhed**: Faste random seeds og tydelig pipeline til reproducerbarhed
+
+---
+
+## Projektstruktur
 
 ```
 assignment2/
 ├── car_ml_project.ipynb   # Hovedaflevering – al analyse, modeller og demonstration
 ├── requirements.txt       # Python-afhængigheder
 ├── README.md              # Denne fil (svarende på projektspørgsmål)
-└── models/                # Gemte modeller (oprettes automatisk ved kørsel af notebook)
+└── models/                # Gemte modeller
     ├── price_regression.pkl
     ├── mpg_regression.pkl
     ├── kmeans_cluster.pkl
